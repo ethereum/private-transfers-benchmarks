@@ -96,8 +96,8 @@
     },
     {
       "name": "Time-to-finality",
-      "value": "768",
-      "notes": "Miden is a ZK rollup that settles on Ethereum, so a transaction is final once its state is finalised on Ethereum L1. Miden produces blocks roughly every two seconds, but that cadence is the operator committing blocks, rather than finalising them.",
+      "value": "N/A",
+      "notes": "Miden is a ZK rollup that settles on Ethereum, so a transaction is final once its state is finalised on Ethereum L1. Miden produces blocks roughly every two seconds, but that cadence is the operator committing blocks, rather than finalising them. No documented end-to-end finality time is available.",
       "needsResearchReview": "Finality has not been verified. L1 finality assumed, but Miden's finality to L1 is undocumented and it is not on L2BEAT.",
       "citations": [
         {
