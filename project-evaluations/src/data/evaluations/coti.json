@@ -80,8 +80,8 @@
     },
     {
       "name": "Time-to-finality",
-      "value": "768",
-      "notes": "COTI is an EVM Layer 2 that settles to Ethereum and produces its own blocks every five seconds. A transaction is final once its state is finalised on Ethereum L1.",
+      "value": "N/A",
+      "notes": "COTI is an EVM Layer 2 that settles to Ethereum and produces its own blocks every five seconds. Block production cadence does not establish finality, and COTI publishes no end-to-end finality time.",
       "needsResearchReview": "Finality has not been verified. L1 finality assumed, but COTI's finality to L1 is undocumented and it is not on L2BEAT.",
       "citations": [
         {
@@ -462,8 +462,8 @@
     },
     {
       "name": "Access to DeFi",
-      "value": ["Unlimited access to DeFi applications", "Access to internal DeFi ecosystem"],
-      "notes": "COTI is a general-purpose confidential EVM where any DeFi application can be deployed and compose with the network's private tokens, so shielded assets reach the full set of apps built for the chain. As on other private smart-contract rollups, those apps must be written for the confidential token interface — private tokens are not consumed unchanged by plaintext-ERC-20 logic — but the on-chain DeFi surface itself is unrestricted.",
+      "value": ["Access to internal DeFi ecosystem"],
+      "notes": "COTI is a general-purpose confidential EVM where DeFi applications can be deployed and compose with the network's private tokens. Those applications must be adapted to COTI's confidential token interface and deployed on the L2 because private tokens are not consumed unchanged by plaintext ERC-20 logic. Privacy-preserving DeFi access is therefore internal to the COTI ecosystem rather than unlimited access to existing external applications.",
       "citations": [
         {
           "cited_text": "COTI V2, powered by Garbled Circuits (GC), offers unmatched capabilities in privacy-preserving computation, setting a new standard for building multi-party applications like privacy DEXs.",
