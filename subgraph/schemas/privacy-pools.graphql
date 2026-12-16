@@ -18,6 +18,7 @@ type PrivacyPoolsOperationStats @entity(immutable: false) {
   totalCount: BigInt!
   totalGasUsed: BigInt!
   totalValue: BigInt!
+  lastDepositGasTx: Bytes
 
   shieldTokenStats: [PrivacyPoolsShieldStats!]! @derivedFrom(field: "operationStats")
   unshieldTokenStats: [PrivacyPoolsUnshieldStats!]! @derivedFrom(field: "operationStats")
@@ -29,6 +30,7 @@ type PrivacyPoolsShieldStats @entity(immutable: false) {
   totalCount: BigInt!
   totalGasUsed: BigInt!
   totalValue: BigInt!
+  lastDepositGasTx: Bytes
 
   operationStats: PrivacyPoolsOperationStats!
 }
