@@ -109,18 +109,20 @@ export function handleDeposit(event: Deposited): void {
 
   stats.totalTxCount = stats.totalTxCount.plus(BigInt.fromI32(1));
 
-  if (event.receipt !== null) {
-    stats.totalGasUsed = stats.totalGasUsed.plus(event.receipt!.gasUsed);
-  }
-
+  const receipt = event.receipt;
+  const txHash = event.transaction.hash;
   const shieldStats = PrivacyPoolsOperationStats.load(stats.shield);
 
   if (shieldStats !== null) {
     shieldStats.totalCount = shieldStats.totalCount.plus(BigInt.fromI32(1));
     shieldStats.totalValue = shieldStats.totalValue.plus(event.params._amount);
 
-    if (event.receipt !== null) {
-      shieldStats.totalGasUsed = shieldStats.totalGasUsed.plus(event.receipt!.gasUsed);
+    // Deposit logs in the same transaction share a receipt.
+    const lastDepositGasTx = shieldStats.lastDepositGasTx;
+    if (receipt !== null && (lastDepositGasTx === null || !txHash.equals(lastDepositGasTx))) {
+      stats.totalGasUsed = stats.totalGasUsed.plus(receipt.gasUsed);
+      shieldStats.totalGasUsed = shieldStats.totalGasUsed.plus(receipt.gasUsed);
+      shieldStats.lastDepositGasTx = txHash;
     }
 
     shieldStats.save();
@@ -139,10 +141,10 @@ export function handleDeposit(event: Deposited): void {
 
   deposit.blockNumber = event.block.number;
   deposit.timestamp = event.block.timestamp;
-  deposit.txHash = event.transaction.hash;
+  deposit.txHash = txHash;
 
-  if (event.receipt !== null) {
-    deposit.gasUsed = event.receipt!.gasUsed;
+  if (receipt !== null) {
+    deposit.gasUsed = receipt.gasUsed;
   }
 
   deposit.gasPrice = event.transaction.gasPrice;
@@ -153,8 +155,10 @@ export function handleDeposit(event: Deposited): void {
     tokenStats.totalCount = tokenStats.totalCount.plus(BigInt.fromI32(1));
     tokenStats.totalValue = tokenStats.totalValue.plus(event.params._amount);
 
-    if (event.receipt !== null) {
-      tokenStats.totalGasUsed = tokenStats.totalGasUsed.plus(event.receipt!.gasUsed);
+    const lastDepositGasTx = tokenStats.lastDepositGasTx;
+    if (receipt !== null && (lastDepositGasTx === null || !txHash.equals(lastDepositGasTx))) {
+      tokenStats.totalGasUsed = tokenStats.totalGasUsed.plus(receipt.gasUsed);
+      tokenStats.lastDepositGasTx = txHash;
     }
 
     tokenStats.save();
