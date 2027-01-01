@@ -1,9 +1,9 @@
 {
   "id": "soda-labs",
   "title": "Bubble by Soda Labs",
-  "description": "The Bubble network consists of several interconnected entities that collaborate to enable secure multi-party computation (MPC) over encrypted data while maintaining on-chain verifiability. It integrates Garbled Circuits to encrypt and decrypt data",
+  "description": "Bubble by Soda Labs is a privacy layer for public EVM chains that uses multi-party computation (MPC) with garbled circuits. Its ERC-7984 confidential tokens encrypt amounts and balances with standard AES, while addresses remain visible.",
   "status": "pending",
-  "documentation": "https://soda-labs.gitbook.io/the-confidential-blockchain-protocol",
+  "documentation": "https://docs.sodalabs.xyz",
   "categories": ["Garbled Circuits"],
   "properties": [],
   "sourceUrls": []
